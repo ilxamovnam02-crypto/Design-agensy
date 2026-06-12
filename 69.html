@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fun Haus</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --light-blue: #d6e8ef;
+    --navy: #1a2744;
+    --white: #ffffff;
+    --cream: #f5f0eb;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --accent: #c8a96e;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    background: var(--light-blue);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    color: var(--navy);
+    text-transform: uppercase;
+  }
+
+  .logo span { display: block; font-size: 11px; letter-spacing: 0.3em; font-weight: 400; }
+
+  .nav-icon {
+    width: 28px;
+    height: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .nav-icon span {
+    display: block;
+    height: 1.5px;
+    background: var(--navy);
+    transition: 0.3s;
+  }
+
+  .hero {
+    background: var(--light-blue);
+    padding: 60px 48px 80px;
+    min-height: 60vh;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 400;
+    line-height: 1.05;
+    max-width: 700px;
+    color: var(--navy);
+  }
+
+ 
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: 500px;
+  }
+
+  .about-left {
+    background: var(--white);
+    padding: 80px 48px;
+  }
+
+  .about-left p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 24px;
+    max-width: 420px;
+  }
+
+  .about-left p strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .about-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  
+  .services {
+    padding: 80px 48px;
+    background: var(--white);
+  }
+
+  .services-list {
+    list-style: none;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .services-list li {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 28px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .services-list li span {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .services-list li:nth-child(3) {
+    background: var(--navy);
+    color: var(--white);
+    padding: 28px 24px;
+    margin: 0 -24px;
+  }
+
+  .services-list li:nth-child(3) span {
+    color: var(--white);
+  }
+
+  .service-arrow {
+    font-size: 24px;
+    color: var(--muted);
+    transition: transform 0.3s;
+  }
+
+  .services-list li:hover .service-arrow { transform: translateX(8px); }
+
+  .when-section {
+    padding: 80px 48px;
+    background: var(--cream);
+  }
+
+  .when-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 400;
+    margin-bottom: 40px;
+    color: var(--navy);
+  }
+
+  .when-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .when-grid p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .when-img-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .when-img-row img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gallery {
+    padding: 80px 48px;
+    background: var(--white);
+  }
+
+  .gallery-intro {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    margin-bottom: 48px;
+    align-items: start;
+  }
+
+  .gallery-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--navy);
+  }
+
+  .gallery-intro p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .slider-wrapper {
+    position: relative;
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    margin: 0 -48px;
+    padding: 0 48px;
+  }
+
+  .slider-wrapper:active { cursor: grabbing; }
+
+  .slider-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.1s linear;
+    will-change: transform;
+  }
+
+  .slide-card {
+    flex: 0 0 320px;
+    min-width: 320px;
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: grab;
+  }
+
+  .slider-wrapper:active .gallery-item { cursor: grabbing; }
+
+  .gallery-item-img {
+    width: 100%;
+    height: 240px;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .slide-card:hover .gallery-item-img { transform: scale(1.04); }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--navy);
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+
+  .slide-card:hover .gallery-overlay { opacity: 0.65; }
+
+  .gallery-overlay span {
+    color: white;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .gallery-caption {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  
+  .slider-hint {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .slider-hint-bar {
+    flex: 1;
+    height: 2px;
+    background: #e5e7eb;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slider-hint-progress {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    width: 30%;
+    background: var(--navy);
+    border-radius: 2px;
+    transition: left 0.15s;
+  }
+
+  .slider-hint-text {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  
+  footer {
+    background: var(--navy);
+    color: var(--white);
+    padding: 60px 48px 40px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.1;
+    color: var(--white);
+  }
+
+  .footer-logo span { display: block; font-size: 11px; letter-spacing: 0.3em; font-weight: 300; }
+
+  .footer-col h4 {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    color: var(--white);
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--white); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 16px;
+  }
+
+  .social-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .social-links a:hover { color: var(--white); }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  
+  @media (min-width: 481px) and (max-width: 1024px) {
+    nav  { padding: 20px 32px; }
+    .hero { padding: 48px 32px 64px; min-height: 50vh; }
+
+    .about { grid-template-columns: 1fr 1fr; }
+    .about-left { padding: 48px 32px; }
+    .about-right { min-height: 360px; }
+
+    .services { padding: 56px 32px; }
+    .services-list li:nth-child(3) { margin: 0 -16px; padding: 24px 16px; }
+
+    .when-section { padding: 56px 32px; }
+    .when-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .when-img-row div { height: 160px !important; }
+
+    .gallery { padding: 56px 32px; }
+    .gallery-intro { grid-template-columns: 1fr; gap: 24px; margin-bottom: 32px; }
+    .slider-wrapper { margin: 0 -32px; padding: 0 32px; }
+    .slide-card { flex: 0 0 260px; min-width: 260px; }
+
+    .footer-top {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .footer-logo { grid-column: 1 / -1; }
+    footer { padding: 48px 32px 32px; }
+    .footer-bottom { flex-wrap: wrap; gap: 12px; }
+  }
+
+  @media (max-width: 480px) {
+    nav { padding: 16px 20px; }
+
+    .hero {
+      padding: 40px 20px 56px;
+      min-height: auto;
+    }
+
+   
+    .about { grid-template-columns: 1fr; }
+    .about-left { padding: 40px 20px; }
+    .about-left p { max-width: 100%; }
+    .about-right { min-height: 260px; }
+
+    .services { padding: 40px 20px; }
+    .services-list li { padding: 20px 0; }
+    .services-list li:nth-child(3) { margin: 0 -8px; padding: 20px 12px; }
+
+    
+    .when-section { padding: 40px 20px; }
+    .when-grid { grid-template-columns: 1fr; gap: 24px; }
+    .when-img-row { grid-template-columns: 1fr 1fr; }
+    .when-img-row div { height: 140px !important; }
+
+    
+    .gallery { padding: 40px 20px; }
+    .gallery-intro { grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; }
+    .slider-wrapper { margin: 0 -20px; padding: 0 20px; }
+    .slide-card { flex: 0 0 220px; min-width: 220px; }
+    .gallery-item-img { height: 180px !important; }
+
+    
+    footer { padding: 40px 20px 28px; }
+    .footer-top {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .social-links { flex-wrap: wrap; gap: 12px; }
+    .footer-copy { margin-top: 4px; }
+
+    
+    .nav-icon { width: 24px; height: 18px; }
+  }
+
+  .img-placeholder {
+    background: linear-gradient(135deg, #d1d5db 0%, #9ca3af 100%);
+    width: 100%;
+    height: 100%;
+  }
+
+  .img-room1 { background: linear-gradient(145deg, #c8b89a 0%, #8b7355 100%); }
+  .img-room2 { background: linear-gradient(145deg, #a8c5d4 0%, #5b8fa8 100%); }
+  .img-arch1 { background: linear-gradient(145deg, #d4d4d4 0%, #9b9b9b 100%); }
+  .img-arch2 { background: linear-gradient(145deg, #1a2744 0%, #2d4a7a 100%); }
+</style>
+</head>
+<body>
+
+
+<nav>
+  <div class="logo">
+    Fun<br><span>Haus®</span>
+  </div>
+  <div class="nav-icon" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+
+<section class="hero">
+  <h1>The quick brown fox jumps over the lazy dog.</h1>
+</section>
+
+
+<section class="about">
+  <div class="about-left">
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ultrices, augue quis ege stas pretium, diam tellus consectetur ligula, nec aliquet mauris.</p>
+    <p>
+      <strong>Lorem ipsum dolor sit amet.</strong>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ultrices, augue quis egestas pretium, diam tellus consectetur ligula, nec aliquet mauris.
+    </p>
+    <p>
+      <strong>Lorem ipsum dolor sit amet.</strong>
+      Nulla condimentum an urna quis tempus. In elit purus in arcu ullamcorper blandit. Curabitur vitae mauris lacus, eu dictum sapien.
+    </p>
+  </div>
+  <div class="about-right">
+    <div class="img-placeholder img-room1" style="height:100%; min-height:480px;"></div>
+  </div>
+</section>
+
+
+<section class="services">
+  <ul class="services-list">
+    <li>
+      <span>What do we do</span>
+      <span class="service-arrow">→</span>
+    </li>
+    <li>
+      <span>How we do it</span>
+      <span class="service-arrow">→</span>
+    </li>
+    <li>
+      <span>Where we do it</span>
+      <span class="service-arrow">→</span>
+    </li>
+  </ul>
+</section>
+
+
+<section class="when-section">
+  <h2>When we do it</h2>
+  <div class="when-grid">
+    <div>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ultrices, augue quis egestas pretium, diam tellus consectetur ligula, nec aliquet mauris.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ultrices, augue quis egestas pretium, diam tellus consectetur ligula.</p>
+      <p>Nulla condimentum an urna quis tempus. In elit purus in arcu ullamcorper blandit. Curabitur vitae mauris lacus, eu dictum sapien. Donec vitae feugiat.</p>
+    </div>
+    <div>
+      <div class="when-img-row">
+        <div class="img-placeholder img-room2" style="height:200px;"></div>
+        <div class="img-placeholder img-room1" style="height:200px;"></div>
+      </div>
+      <p style="margin-top:12px;font-size:12px;color:#9ca3af;">Lorem ipsum dolor sit amet, consectetur adipisc.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="gallery">
+  <div class="gallery-intro">
+    <h2>The quick brown fox jumps over the lazy.</h2>
+    <div>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ultrices, augue quis egestas pretium, diam tellus consectetur ligula, nec aliquet mauris.</p>
+      <p style="margin-top:16px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ultrices, augue quis egestas pretium, diam tellus consectetur ligula.</p>
+      <p style="margin-top:16px;">Nulla condimentum an urna quis tempus. In elit purus in arcu ullamcorper blandit. Curabitur vitae mauris lacus, eu dictum sapien.</p>
+    </div>
+  </div>
+
+  <div class="slider-wrapper" id="slider">
+    <div class="slider-track" id="sliderTrack">
+
+      <div class="slide-card">
+        <div class="gallery-item">
+          <div class="gallery-item-img img-placeholder img-room2" style="height:240px;"></div>
+          <div class="gallery-overlay"><span>Hover Over Effect</span></div>
+        </div>
+        <p class="gallery-caption">Lorem ipsum dolor sit amet,<br>consectetur adipisc.</p>
+      </div>
+
+      <div class="slide-card">
+        <div class="gallery-item">
+          <div class="gallery-item-img img-placeholder img-room1" style="height:240px;"></div>
+          <div class="gallery-overlay"><span>Hover Over Effect</span></div>
+        </div>
+        <p class="gallery-caption">Lorem ipsum dolor sit amet,<br>consectetur adipisc.</p>
+      </div>
+
+      <div class="slide-card">
+        <div class="gallery-item">
+          <div class="gallery-item-img img-placeholder img-arch1" style="height:240px;"></div>
+          <div class="gallery-overlay"><span>Hover Over Effect</span></div>
+        </div>
+        <p class="gallery-caption">Lorem ipsum dolor sit amet,<br>consectetur adipisc.</p>
+      </div>
+
+      <div class="slide-card">
+        <div class="gallery-item">
+          <div class="gallery-item-img img-placeholder img-arch2" style="height:240px;"></div>
+          <div class="gallery-overlay"><span>Hover Over Effect</span></div>
+        </div>
+        <p class="gallery-caption">Lorem ipsum dolor sit amet,<br>consectetur adipisc.</p>
+      </div>
+
+      <div class="slide-card">
+        <div class="gallery-item">
+          <div class="gallery-item-img img-placeholder img-room2" style="height:240px; filter:hue-rotate(40deg);"></div>
+          <div class="gallery-overlay"><span>Hover Over Effect</span></div>
+        </div>
+        <p class="gallery-caption">Lorem ipsum dolor sit amet,<br>consectetur adipisc.</p>
+      </div>
+
+      <div class="slide-card">
+        <div class="gallery-item">
+          <div class="gallery-item-img img-placeholder img-arch1" style="height:240px; filter:hue-rotate(180deg);"></div>
+          <div class="gallery-overlay"><span>Hover Over Effect</span></div>
+        </div>
+        <p class="gallery-caption">Lorem ipsum dolor sit amet,<br>consectetur adipisc.</p>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <div class="slider-hint">
+    <span class="slider-hint-text">Drag</span>
+    <div class="slider-hint-bar">
+      <div class="slider-hint-progress" id="sliderProgress"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  const wrapper = document.getElementById('slider');
+  const track   = document.getElementById('sliderTrack');
+  const progress = document.getElementById('sliderProgress');
+
+  let isDragging = false, startX = 0, currentX = 0, translateX = 0;
+
+  function getMaxTranslate() {
+    return -(track.scrollWidth - wrapper.clientWidth);
+  }
+
+  function clamp(val, min, max) {
+    return Math.min(Math.max(val, min), max);
+  }
+
+  function updateProgress(tx) {
+    const max = Math.abs(getMaxTranslate());
+    const pct = max > 0 ? (Math.abs(tx) / max) * 70 : 0; 
+    progress.style.left = pct + '%';
+  }
+
+  wrapper.addEventListener('mousedown', e => {
+    isDragging = true;
+    startX = e.pageX;
+    track.style.transition = 'none';
+  });
+
+  window.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    const dx = e.pageX - startX;
+    const next = clamp(translateX + dx, getMaxTranslate(), 0);
+    track.style.transform = `translateX(${next}px)`;
+    updateProgress(next);
+  });
+
+  window.addEventListener('mouseup', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    const dx = e.pageX - startX;
+    translateX = clamp(translateX + dx, getMaxTranslate(), 0);
+    track.style.transition = 'transform 0.3s ease';
+    track.style.transform = `translateX(${translateX}px)`;
+    updateProgress(translateX);
+  });
+
+  
+  wrapper.addEventListener('touchstart', e => {
+    startX = e.touches[0].pageX;
+    track.style.transition = 'none';
+  });
+
+  wrapper.addEventListener('touchmove', e => {
+    const dx = e.touches[0].pageX - startX;
+    const next = clamp(translateX + dx, getMaxTranslate(), 0);
+    track.style.transform = `translateX(${next}px)`;
+    updateProgress(next);
+  });
+
+  wrapper.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].pageX - startX;
+    translateX = clamp(translateX + dx, getMaxTranslate(), 0);
+    track.style.transition = 'transform 0.3s ease';
+    track.style.transform = `translateX(${translateX}px)`;
+    updateProgress(translateX);
+  });
+})();
+</script>
+
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo">Fun<br><span>Haus®</span></div>
+
+    <div class="footer-col">
+      <h4>Research</h4>
+      <a href="#">Research</a>
+      <a href="#">Expertise</a>
+      <a href="#">Analysis</a>
+      <a href="#">Brand Design</a>
+      <a href="#">Urban Design</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#">Real Estate Services</a>
+      <a href="#">Consumer Goods</a>
+      <a href="#">Cultural Facilities</a>
+      <a href="#">Culture & Museums</a>
+      <a href="#">Developer</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="social-links">
+      <a href="#">Fb</a>
+      <a href="#">Tw</a>
+      <a href="#">Ig</a>
+      <a href="#">Li</a>
+      <a href="#">Yt</a>
+    </div>
+    <div class="social-links">
+      <a href="#">Twitter</a>
+      <a href="#">YouTube</a>
+      <a href="#">Pinterest</a>
+      <a href="#">Instagram</a>
+      <a href="#">Behance</a>
+      <a href="#">Dribbble</a>
+    </div>
+    <p class="footer-copy">© 2026 Fun Haus. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
